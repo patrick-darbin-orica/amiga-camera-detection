@@ -1,7 +1,38 @@
 RelativeLayout:
+    # ──────────── Top status bar ────────────
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: "36dp"
+        pos_hint: {"top": 1.0}
+        padding: dp(8), 0
+        spacing: dp(12)
+
+        Label:
+            text: f"Battery: {app.battery_pct}%"
+            font_size: "16sp"
+            halign: "left"
+            valign: "middle"
+            text_size: self.size
+
+        Label:
+            text: f"Filter: {app.filter_state}"
+            font_size: "16sp"
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+
+        Label:
+            text: f"GPS: {app.gps_status}"
+            font_size: "16sp"
+            halign: "right"
+            valign: "middle"
+            text_size: self.size
+
+    # ──────────── Back button ────────────
     Button:
         id: back_btn_layout
-        pos_hint: {"x": 0.0, "top": 0.925}
+        pos_hint: {"x": 0.0, "top": 925.0}
         background_color: 0, 0, 0, 0
         size_hint: 0.1, 0.1
         background_normal: "assets/back_button.png"
@@ -10,13 +41,22 @@ RelativeLayout:
             source: "assets/back_button_normal.png" if self.parent.state == "normal" else "assets/back_button_down.png"
             pos: self.parent.pos
             size: self.parent.size
+    # ──────────── Main content ────────────
     BoxLayout:
         orientation: 'horizontal'
+        pos_hint: {"top": 0.88}   # push down to make room for top bar + back button
+        size_hint_y: 0.88
+
+        # ─ Left info panel ─
         BoxLayout:
             size_hint_x: 0.18
             orientation: 'vertical'
+            padding: dp(8)
+            spacing: dp(4)
+
             Widget:
                 size_hint_y: 2.0
+
             Label:
                 text: "Amiga State:"
                 font_size: 18
@@ -24,7 +64,10 @@ RelativeLayout:
             Label:
                 text: app.amiga_state
                 font_size: 18
-            Widget: # Empty placeholder
+
+            Widget:
+                size_hint_y: 0.5
+
             Label:
                 text: "Speed [m/s]:"
                 font_size: 18
@@ -32,7 +75,10 @@ RelativeLayout:
             Label:
                 text: app.amiga_speed
                 font_size: 18
-            Widget: # Empty placeholder
+
+            Widget:
+                size_hint_y: 0.5
+
             Label:
                 text: "Angular Rate [rad/s]:"
                 font_size: 18
@@ -40,13 +86,19 @@ RelativeLayout:
             Label:
                 text: app.amiga_rate
                 font_size: 18
+
             Widget:
                 size_hint_y: 2.0
+
+        # ─ Right camera tabs ─
         TabbedPanel:
             pos_hint: {"x": 0.0, "top": 1.0}
             do_default_tab: False
+
             TabbedPanelItem:
                 text: "Oak0"
                 on_press: app.update_view('rgb')
                 Image:
                     id: rgb
+                    allow_stretch: True
+                    keep_ratio: True
