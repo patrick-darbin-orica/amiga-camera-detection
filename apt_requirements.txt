@@ -1,0 +1,5 @@
+python3-libnvinfer
+python3-libnvinfer-dev
+build-essential
+python3-dev
+cuda-libraries-dev-11-4

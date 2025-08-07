@@ -130,3 +130,8 @@ dmypy.json
 
 # setup.cfg created
 *.md5sum
+
+# Other
+/models/*.pt
+/models/*.onnx
+/models/*.engine

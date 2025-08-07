@@ -1,0 +1,7 @@
+ultralytics==8.2.10
+torch==2.0.0
+PyTurboJPEG
+kivy[base]  # Use [base] to avoid pulling all extra providers
+farm-ng-core
+grpcio>=1.64.1
+depthai
