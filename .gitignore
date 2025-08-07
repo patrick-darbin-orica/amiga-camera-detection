@@ -132,6 +132,7 @@ dmypy.json
 *.md5sum
 
 # Other
-/models/*.pt
-/models/*.onnx
-/models/*.engine
+/models/
+/datasets/
+/runs/
+**/*.cache
